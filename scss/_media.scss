@@ -1,0 +1,86 @@
+// Основные брейкпоинты
+$DESKTOP-BASE: 1920;
+$DESKTOP-SMALL: 1450;
+$LAPTOP: 1370;
+$TABLET: 1140;
+$TABLET-MEDIUM: 930;
+$TABLET-SMALL: 740;
+$MOBILE: 620;
+$MOBILE-MEDIUM: 430;
+
+// Дополнительные брейкпоинты
+$MOBILE-ABOVE: #{$MOBILE + 1};
+$TABLET-ABOVE: #{$TABLET + 1};
+
+// Большие ноутбуки
+@mixin desktop-s {
+    @media (max-width: #{$DESKTOP-SMALL}px) {
+        @content;
+    }
+}
+
+// Маленькие ноутбуки
+@mixin laptop {
+    @media (max-width: #{$LAPTOP}px) {
+        @content;
+    }
+}
+
+// Крупные мланшеты
+@mixin tablet {
+    @media (max-width: #{$TABLET}px) {
+        @content;
+    }
+}
+
+// Средние мланшеты
+@mixin tablet-m {
+    @media (max-width: #{$TABLET-MEDIUM}px) {
+        @content;
+    }
+}
+
+// Маленькие планшеты
+@mixin tablet-s {
+    @media (max-width: #{$TABLET-SMALL}px) {
+        @content;
+    }
+}
+
+// Смартфоны в перевернутом состоянии
+@mixin mobile {
+    @media (max-width: #{$MOBILE}px) {
+        @content;
+    }
+}
+
+// Смартфоны
+@mixin mobile-m {
+    @media (max-width: #{$MOBILE-MEDIUM}px) {
+        @content;
+    }
+}
+
+// ---------------------------------
+// ********* MOBILE FIRST **********
+// ---------------------------------
+
+@mixin desktop-above {
+    @media (min-width: #{$DESKTOP-BASE + 10}px) {
+        @content;
+    }
+}
+
+// Начиная со крупных планшетов и больше
+@mixin tablet-above {
+    @media (min-width: #{$TABLET-ABOVE}px) {
+        @content;
+    }
+}
+
+// Начиная со смартфонов и больше
+@mixin mobile-above {
+    @media (min-width: #{$MOBILE-ABOVE}px) {
+        @content;
+    }
+}

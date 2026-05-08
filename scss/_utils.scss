@@ -1,0 +1,67 @@
+@use "./media" as *;
+@use "./mixins" as *;
+
+.container {
+    max-width: calc(var(--container-width) + var(--container-padding-x) * 2);
+    padding-inline: var(--container-padding-x);
+    margin-inline: auto;
+}
+
+.header-top-offset {
+    padding-top: var(--header-height);
+}
+
+.section {
+    &-header {
+        &:not(:last-child) {
+            margin-bottom: 40px;
+        }
+    }
+}
+
+.dash-wrapper {
+    border-radius: var(--br-full);
+    border: 3px currentColor dashed;
+}
+
+.caption {
+    font-size: var(--fz-m);
+    font-weight: 400;
+    text-transform: uppercase;
+
+    @include tablet-s {
+        font-size: #{clamped(14, 20)}
+    }
+}
+
+.visually-hidden {
+    @include visually-hidden;
+}
+
+// Скрыть на планшетах и меньше
+.hidden-tablet {
+    @include tablet {
+        display: none !important;
+    }
+}
+
+// Скрыть на телефонах
+.hidden-mobile {
+    @include mobile {
+        display: none !important;
+    }
+}
+
+// Показать на телефонах
+.visible-mobile {
+    @include mobile-above {
+        display: none !important;
+    }
+}
+
+// Показать на планшетах и меньше
+.visible-tablet {
+    @include tablet-above {
+        display: none !important;
+    }
+}

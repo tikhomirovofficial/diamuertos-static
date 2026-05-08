@@ -1,0 +1,150 @@
+@use "./media" as *;
+
+/* Динамический размер шрифта на основе ширины экрана в виде функции */
+@function clamped($minSizeValue, $maxSizeValue, $screenWidthNeeded: true) {
+    @if $screenWidthNeeded {
+        @return clamp(
+            calc(#{$minSizeValue} * 1px),
+            calc((#{$maxSizeValue} / var(--screen) * 100) * 1vw),
+            calc(#{$maxSizeValue} * 1px)
+        );
+    } @else {
+        @return clamp(
+            calc(#{$minSizeValue} * 1px),
+            calc(#{$maxSizeValue} / #{$DESKTOP-BASE} * 100vw),
+            calc(#{$maxSizeValue} * 1px)
+        );
+    }
+}
+
+/* Динамический размер шрифта на основе ширины экрана в виде миксина */
+@mixin fluid-text($minFontSizeValue, $maxFontSizeValue, $screenWidthNeeded: true) {
+    font-size: clamped($minFontSizeValue, $maxFontSizeValue, $screenWidthNeeded);
+}
+
+/* Динамическая ширина на основе текста и ширины экрана */
+@mixin fluid-width($maxFontSizeValue, $maxWidthValue) {
+    max-width: calc($maxWidthValue / $maxFontSizeValue * 1em);
+}
+
+/* Флекс-центрирование */
+@mixin flex-center($isInline: false) {
+    @if $isInline {
+        display: inline-flex;
+    } @else {
+        display: flex;
+    }
+    justify-content: center;
+    align-items: center;
+}
+
+@mixin border-shadow($color) {
+    box-shadow: 0 0 0 5px #{$color};
+
+    @include tablet-m {
+        box-shadow: 0 0 0 3px #{$color};
+    }
+}
+
+@mixin text-stroke($color, $text-color) {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    color: $text-color;
+
+    &::before {
+        @include abs-center;
+        z-index: -1;
+        width: 95%;
+        height: 100%;
+        content: "";
+        background-color: $color;
+    }
+
+    &::after {
+        @include abs-center;
+
+        content: attr(data-text); // Берем текст из атрибута
+        z-index: -1; // Уводим обводку ПОД основной текст
+        font-size: 1.3em;
+        letter-spacing: -0.08em;
+        color: $color;
+        -webkit-text-stroke: 0.12em $color;
+        paint-order: stroke fill;
+        stroke-linejoin: round;
+    }
+}
+/* Абсолютное спозицинированное центрирование */
+@mixin abs-center() {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+}
+
+/* Квадратный размер блока */
+@mixin square($size) {
+    height: $size;
+    aspect-ratio: 1;
+}
+
+/* Сокрытие с сохранением доступности и SEO */
+@mixin visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    border: 0;
+    padding: 0;
+    white-space: nowrap;
+    clip-path: inset(100%);
+    clip: rect(0 0 0 0);
+    overflow: hidden;
+}
+
+/* Сокрытие скроллбара */
+@mixin scrollbar-hidden {
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@mixin scrollbar-thin {
+    // Для Webkit браузеров (Chrome, Safari, Edge)
+    &::-webkit-scrollbar {
+        width: 6px; // Для вертикального скролла
+        height: 6px; // Для горизонтального скролла
+        background: transparent; // Прозрачный фон
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.2); // Полупрозрачный черный
+        border-radius: 3px;
+
+        @include hover {
+            background: rgba(0, 0, 0, 0.3); // Чуть темнее при наведении
+        }
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent; // Прозрачный трек
+    }
+
+    // Для Firefox
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+/* Корректный hover с улучшением UX на мобилках */
+@mixin hover {
+    @media (hover: hover) {
+        &:hover {
+            @content;
+        }
+    }
+
+    @media (hover: none) {
+        &:active {
+            @content;
+        }
+    }
+}

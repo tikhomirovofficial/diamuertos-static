@@ -1,0 +1,317 @@
+@use "../mixins" as *;
+@use "../media" as *;
+
+.hero {
+    padding-top: 70px;
+    padding-bottom: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-y: hidden;
+    overflow-x: hidden;
+    background: url("../../assets/media/promo/bg.jpg") no-repeat center/cover;
+
+    @include tablet {
+        padding-top: 90px;
+    }
+
+    @include mobile {
+        padding-top: 40px;
+    }
+
+    &__inner {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        flex-grow: 1;
+        width: 100%;
+        position: relative;
+
+        @include tablet {
+            display: block;
+        }
+    }
+
+    &__bottle {
+        position: absolute;
+        left: 2%;
+        bottom: -21%;
+
+        @include tablet {
+            right: 0;
+            left: unset;
+        }
+
+        @include tablet-s {
+            right: -10%;
+        }
+
+        @include mobile {
+            bottom: -20%;
+        }
+
+        &-body {
+            position: relative;
+        }
+
+        &-slogan {
+            @include abs-center;
+
+            top: 70%;
+            min-width: #{clamped(275, 336)};
+
+            @include laptop {
+                min-width: #{clamped(230, 275)};
+            }
+
+            @include tablet {
+                display: none;
+            }
+        }
+
+        &-img {
+            height: #{clamped(840, 890)};
+
+            @include laptop {
+                height: #{clamped(790, 840)};
+            }
+
+            @include tablet {
+                height: 1100px;
+                translate: 20% 0;
+            }
+
+            @include tablet-s {
+                height: #{clamped(950, 1100)};
+            }
+
+            @include mobile {
+                height: #{clamped(750, 950)};
+            }
+        }
+    }
+
+    &__bottom {
+        display: flex;
+        flex-grow: 1;
+        justify-content: space-between;
+        
+        @include tablet-s {
+            gap: #{clamped(20, 50)};
+        }
+
+        &-slogan {
+            display: none;
+            max-width: #{clamped(165, 291)};
+
+            @include tablet-s {
+                display: block;
+            }
+        }
+
+        @include tablet {
+            flex-direction: column;
+        }
+    }
+
+    &__title {
+        font-size: #{clamped(140, 168)};
+        position: relative;
+
+        @include laptop {
+            font-size: #{clamped(90, 140)};
+        }
+
+        @include tablet-s {
+            font-size: #{clamped(50, 100)};
+        }
+
+        span.caption {
+            font-family: var(--font-base);
+            max-width: 200px;
+            display: inline-block;
+            letter-spacing: unset;
+            margin-left: -2%;
+            top: 30%;
+
+            @include laptop {
+                font-size: 12px;
+                max-width: 105px;
+            }
+
+            @include tablet-s {
+                position: absolute;
+                top: calc(100% + 1em);
+                max-width: 100%;
+                left: 0;
+                br {
+                    display: none;
+                }
+            }
+        }
+
+        b {
+            position: relative;
+
+            span {
+                position: relative;
+                z-index: 2;
+                color: var(--c-light);
+            }
+
+            &::after {
+                @include abs-center;
+                content: "";
+                z-index: 1;
+                width: 110%;
+                clip-path: polygon(3% 0%, 100% 0%, 97% 100%, 0% 100%);
+                height: 80%;
+                background-color: var(--c-accent);
+            }
+        }
+    }
+
+    &__decoration {
+        align-self: flex-end;
+        flex-grow: 0.9;
+        max-width: 490px;
+
+        @include tablet {
+            align-self: flex-start;
+            flex-grow: unset;
+        }
+
+        &-img {
+            margin-block: -1%;
+            height: auto;
+            width: 100%;
+            right: 0;
+            bottom: 0;
+
+            @include tablet {
+                margin-left: -10%;
+            }
+        }
+    }
+
+    &__button {
+        font-size: #{clamped(42, 60)};
+        font-family: "Gothic", sans-serif;
+        display: inline-flex;
+        text-transform: uppercase;
+        align-items: center;
+        max-width: fit-content;
+        height: fit-content;
+        flex-shrink: 0;
+        gap: #{clamped(20, 48)};
+        margin-left: -2%;
+        text-align: center;
+        background-color: var(--c-light);
+        color: var(--c-dark-op);
+        padding: 0 1em;
+        border-radius: var(--br-full);
+        color: var(--c-accent);
+
+        svg {
+            height: 0.5em;
+        }
+
+        @include laptop {
+            font-size: #{clamped(32, 42)};
+        }
+
+        @include tablet {
+            font-size: #{clamped(42, 50)};
+            margin-block: 80px;
+        }
+
+        @include tablet-s {
+            font-size: #{clamped(24, 42)};
+            gap: 10px;
+            margin-block: #{clamped(30, 80)};
+        }
+    }
+
+    &__content {
+        grid-column: 4 / -1;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        position: relative;
+
+        @include tablet {
+            gap: 40px;
+        }
+
+        @include tablet-s {
+            gap: 0;
+        }
+    }
+
+    &__dates {
+        display: flex;
+        justify-content: space-between;
+        max-width: #{clamped(715, 1000)};
+        gap: 20px;
+
+        @include laptop {
+            max-width: #{clamped(600, 715)};
+        }
+
+        @include tablet {
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        @include tablet-s {
+            margin-top: 50px;
+            gap: 30px;
+        }
+    }
+
+    &__header {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        position: relative;
+
+        &-mark {
+            width: #{clamped(179, 286)};
+            height: auto;
+            position: absolute;
+            display: block;
+            z-index: 3;
+            right: 1%;
+            bottom: -25%;
+
+            @include desktop-s {
+                right: -5%;
+            }
+
+            @include laptop {
+                max-width: #{clamped(120, 179)};
+                right: 5%;
+                bottom: -50%;
+            }
+
+            @include tablet {
+                max-width: 240px;
+                bottom: -101%;
+                right: unset;
+                left: #{clamped(320, 467)};
+            }
+
+            @include tablet-s {
+                bottom: -77%;
+                max-width: #{clamped(112, 179)};
+            }
+
+            @include mobile {
+                right: 4%;
+                left: unset;
+                bottom: -82%;
+                right: 1%;
+            }
+        }
+    }
+}

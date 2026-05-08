@@ -1,0 +1,117 @@
+@use "../mixins" as *;
+@use "../media" as *;
+
+.step-item {
+    display: flex;
+    gap: 24px;
+
+    &--highlight {
+        .step-item__number {
+            background-color: var(--c-accent);
+            color: var(--c-light);
+            border-color: var(--c-accent);
+        }
+
+        .step-item__title {
+            color: var(--c-accent);
+        }
+    }
+
+    &__number {
+        @include square(#{clamped(40, 62)});
+        @include flex-center;
+
+        border: 3px solid var(--c-dark);
+        font-size: #{clamped(18, 24)};
+        border-radius: var(--br-circle);
+
+        span {
+            height: 1.3em;
+        }
+
+        @include laptop {
+            @include square(40px);
+            font-size: #{clamped(16, 18)};
+        }
+
+        @include tablet-s {
+            @include square(#{clamped(40, 62)});
+        }
+    }
+
+    &__button {
+        position: relative;
+        border-radius: var(--br-full);
+        display: flex;
+        height: #{clamped(61, 72)};
+        justify-content: space-between;
+        color: var(--c-light);
+        gap: 20px;
+        font-size: #{clamped(40, 44)};
+        font-family: var(--font-headers);
+        align-items: center;
+        padding-inline: #{clamped(32, 40)};
+        outline: 4px dashed var(--c-accent); /* width, style, color */
+        text-transform: uppercase;
+        width: 100%;
+        max-width: 385px;
+
+        @include laptop {
+            font-size: #{clamped(30, 40)};
+            padding-inline: #{clamped(32, 32)};
+            height: #{clamped(61, 61)};
+        }
+
+        @include tablet-s {
+            font-size: #{clamped(28, 30)};
+            max-width: #{clamped(210, 263)};
+            height: #{clamped(40, 61)};
+            padding-inline: #{clamped(20, 32)};
+        }
+
+        svg {
+            height: 0.4em;
+            width: auto;
+            min-height: 17px;
+            min-width: 11px;
+        }
+
+        &::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            z-index: -1;
+            border-radius: inherit;
+            background-color: var(--c-accent);
+            height: calc(100%);
+            width: calc(100%);
+        }
+    }
+
+    &__title {
+        font-family: var(--font-headers);
+        line-height: 0.9;
+        text-transform: uppercase;
+        font-size: #{clamped(40, 60)};
+
+        @include laptop {
+            font-size: #{clamped(30, 40)};
+        }
+    }
+
+    &__info {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        flex-grow: 1;
+    }
+
+    &__description {
+        font-size: #{clamped(18, 24)};
+        line-height: 1.15;
+
+        @include laptop {
+            font-size: #{clamped(16, 18)};
+        }
+    }
+}

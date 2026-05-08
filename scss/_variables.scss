@@ -1,0 +1,86 @@
+@use "./media" as *;
+@use "./mixins" as *;
+
+:root {
+    /* Палитра цветов*/
+    --c-light: white;
+    --c-dark: #241F21;
+    --c-dark-op: rgba(26, 28, 29, 0.3);
+    --c-primary: #f5ff20;
+    --c-accent: #ff3470;
+    --c-gray-lt: #f1eeea;
+
+    /* Скругления */
+    --br-full: 1000px;
+    --br-circle: 50%;
+    --br-l: 20px;
+
+    /* Типография */
+    --font-base: "GrosVentre", sans-serif;
+    --font-headers: "Gothic", sans-serif;
+
+    --fz-s-max: 16;
+    --fz-s-min: 14;
+
+    --fz-m-max: 24;
+    --fz-m-min: 22;
+
+    --fz-l-max: 32;
+    --fz-l-min: 28;
+
+    --fz-xl-max: 48;
+    --fz-xl-min: 40;
+
+    --fz-s: #{clamped(var(--fz-s-min), var(--fz-s-max))};
+    --fz-m: #{clamped(var(--fz-m-min), var(--fz-m-max))};
+    --fz-l: #{clamped(var(--fz-l-min), var(--fz-l-max))};
+    --fz-xl: #{clamped(var(--fz-xl-min), var(--fz-xl-max))};
+
+    --lh-base: 1.5;
+    --lh-headers: 1.2;
+
+    /* Области блоков, контейнеров и секций */
+    --screen: #{$DESKTOP-BASE};
+    --section-padding-y: 40px;
+
+    --container-padding-x: 90px;
+    --container-width: 1680px;
+
+    /*Границы и обводки*/
+
+    --border-s: 1px solid var(--c-primary);
+    --border-m: 5px solid var(--c-s-primary-lt);
+
+    /*Высоты кнопок, полей ввода, блоков*/
+    --btn-height: 42px;
+    --input-height: #{clamped(50, 70)};
+    --header-height: 80px;
+
+    /*Настройки анимированных переходов*/
+    --trans-duration: 0.25s;
+
+    /*Уровни контекста наложения*/
+    --z-header: 10;
+    --z-menu: 100;
+    --z-popup: 200;
+
+    @include laptop {
+        --container-padding-x: 60px;
+        --screen: 1370;
+    }
+
+    @include tablet {
+        --header-height: 150px;
+        --fz-m-max: 22;
+        --fz-m-min: 20;
+    }
+
+    @include tablet-s {
+        --screen: 740;  
+        --header-height: #{clamped(90, 150)};
+    }
+
+    @include mobile {
+        --container-padding-x: #{clamped(20, 60)};
+    }
+}

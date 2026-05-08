@@ -1,0 +1,324 @@
+@use "../mixins" as *;
+@use "../media" as *;
+
+.promo {
+    min-height: calc(100vh - var(--header-height));
+    padding-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-y: hidden;
+    overflow-x: hidden;
+    background: url("../../assets/media/promo/bg.jpg") no-repeat center/cover;
+
+
+    @include tablet {
+        padding-top: 40px;
+    }
+
+    @include tablet-s {
+        padding-top: 20px;
+    }
+
+    &__inner {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        flex-grow: 1;
+        width: 100%;
+        position: relative;
+
+        @include tablet {
+            display: block;
+        }
+    }
+
+    &__content {
+        grid-column: 5 / -1;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        flex-grow: 1;
+        justify-content: space-between;
+        position: relative;
+        z-index: 2;
+
+        @include desktop-s {
+            grid-column: 5 / -1;
+        }
+
+        @include tablet {
+            grid-column: unset;
+            gap: 100px;
+        }
+
+        @include tablet-s {
+            gap: #{clamped(25, 100)};
+        }
+    }
+
+    &-shifted {
+        margin-left: calc(#{clamped(200, 300)} * -1);
+
+        @include laptop {
+            margin-left: calc(#{clamped(200, 200)} * -1);
+        }
+
+        @include tablet {
+            margin-left: 0;
+        }
+    }
+
+    &__title {
+        font-size: #{clamped(120, 168)};
+        position: relative;
+
+        @include laptop {
+            font-size: #{clamped(85, 120)};
+        }
+
+        @include tablet {
+            font-size: #{clamped(120, 120)};
+        }
+
+        @include tablet-s {
+            font-size: #{clamped(50, 132)};
+        }
+
+        &-year {
+            position: absolute;
+            right: -24%;
+            rotate: 5deg;
+            translate: 0 -10%;
+            font-size: 1.1em;
+            -webkit-text-stroke: 0.12em var(--c-primary);
+            paint-order: stroke fill;
+            top: 0;
+
+            @include tablet-s {
+                top: -176%;
+                font-size: 1.7em;
+                right: -2%;
+            }
+        }
+    }
+
+    &__img {
+        position: absolute;
+        rotate: -4.5deg;
+        left: -1%;
+        height: #{clamped(844, 1004)};
+        width: auto;
+        bottom: -25%;
+
+        @include desktop-s {
+            bottom: -35%;
+            height: 860px;
+        }
+
+        @include laptop {
+            height: 850px;
+            bottom: -30%;
+            left: -2%;
+            height: #{clamped(690, 844)};
+        }
+
+        @include tablet {
+            height: 860px;
+            rotate: unset;
+            left: unset;
+            right: 0;
+            translate: 41% 18%;
+            bottom: 0;
+        }
+
+        @include tablet-s {
+            height: #{clamped(920, 1400)};
+            translate: 60% 30%;
+        }
+    }
+
+    &__caption {
+        font-size: var(--fz-m);
+        font-weight: 400;
+        text-transform: uppercase;
+
+        @include tablet-s {
+            font-size: #{clamped(12, 26)};
+        }
+
+        &-top {
+            @include tablet {
+                margin-bottom: 150px;
+                text-align: center;
+            }
+            @include tablet-s {
+                margin-bottom: #{clamped(80, 150)};
+            }
+        }
+    }
+
+    &__button {
+        font-size: #{clamped(32, 44)};
+        font-family: "Gothic", sans-serif;
+        display: flex;
+        text-transform: uppercase;
+        align-items: center;
+        gap: 16px;
+        max-width: fit-content;
+        line-height: 0.9;
+        height: fit-content;
+        color: var(--c-dark-op);
+        padding: 0.4em 0.7em;
+        border-color: var(--c-dark);
+        border-radius: var(--br-full);
+
+        @include laptop {
+            font-size: #{clamped(32, 32)};
+        }
+
+        @include tablet-s {
+            font-size: #{clamped(24, 42)};
+            gap: 10px;
+        }
+    }
+
+    &__main {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        &-top {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+
+            @include tablet {
+                flex-direction: column-reverse;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+        &-info {
+            position: relative;
+        }
+    }
+
+    &__dates {
+        font-size: #{clamped(42, 60)};
+        display: flex;
+        gap: 12px;
+        align-items: center;
+
+        svg {
+            height: 0.4em;
+        }
+
+        @include laptop {
+            font-size: #{clamped(42, 42)};
+        }
+
+        @include tablet {
+            margin-left: 0.4em;
+        }
+
+        @include tablet-s {
+            font-size: #{clamped(24, 42)};
+        }
+
+        &-item {
+            display: inline-flex;
+            line-height: 0.9;
+
+            &-circle {
+                position: relative;
+                display: inline-block;
+
+                &::after {
+                    @include abs-center;
+                    @include square(1.37em);
+
+                    content: "";
+                    top: 40%;
+                    left: 45%;
+                    border: 3px var(--c-accent) solid;
+                    border-radius: var(--br-circle);
+                }
+            }
+        }
+    }
+
+    &__action {
+        display: grid;
+        grid-template-columns: repeat(2, auto);
+        max-width: fit-content;
+        column-gap: 0;
+        margin-top: -20px;
+
+        @include tablet {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        &-img {
+            max-width: #{clamped(416, 555)};
+            grid-column: 2 / 3;
+            grid-row: 1 / 3;
+
+            @include laptop {
+                max-width: #{clamped(320, 416)};
+            }
+
+            @include tablet-s {
+                max-width: 100%;
+                margin-left: -10%;
+            }
+        }
+    }
+
+    &__button,
+    &__slogan {
+        align-self: flex-end;
+
+        @include tablet {
+            align-self: unset;
+        }
+    }
+
+    &__slogan {
+        font-size: #{clamped(42, 60)};
+        font-family: "Gothic", sans-serif;
+        text-transform: uppercase;
+        text-align: center;
+        justify-self: flex-end;
+        line-height: 1;
+        height: fit-content;
+
+        @include laptop {
+            font-size: #{clamped(42, 42)};
+        }
+
+        @include tablet-s {
+            font-size: #{clamped(29, 64)};
+        }
+
+        @include tablet {
+            max-width: fit-content;
+        }
+
+        span {
+            display: inline-block;
+        }
+
+        span:nth-child(1),
+        span:last-child {
+            rotate: -3deg;
+        }
+
+        span:nth-child(2) {
+            position: relative;
+            z-index: 2;
+            rotate: 3deg;
+        }
+    }
+}

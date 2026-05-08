@@ -1,0 +1,226 @@
+@use "./mixins" as *;
+@use "./media" as *;
+
+body {
+    font-size: var(--fz-s);
+    font-family: var(--font-base);
+    line-height: var(--lh-base);
+    color: var(--c-dark);
+    font-family: var(--font-base);
+    font-weight: 400;
+}
+
+.screen-scroll-disabled {
+    min-height: 100vh;
+    overflow-y: hidden;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+}
+
+section,
+.footer {
+    scroll-margin-top: var(--header-height);
+    padding-block: var(--section-padding-y);
+}
+
+.title {
+    font-family: "Gothic", sans-serif;
+    line-height: 0.9;
+}
+
+.c-accent {
+    color: var(--c-accent);
+}
+
+.text-stroke-primary {
+    font-family: var(--font-headers);
+    @include text-stroke(var(--c-primary), var(--c-dark));
+}
+
+.text-stroke-accent {
+    @include text-stroke(var(--c-accent), var(--c-light));
+}
+.text-stroke {
+    -webkit-text-stroke: 5px var(--c-accent);
+    font-size: 40px;
+    
+    color: transparent;
+    paint-order: stroke fill;
+}
+.section {
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        &:not(:last-child) {
+            margin-bottom: 40px;
+
+            @include laptop {
+                margin-bottom: #{clamped(32, 40)};
+            }
+
+            @include tablet-s {
+                margin-bottom: 32px;
+            }
+        }
+    }
+
+    &__description {
+        font-size: var(--fz-m);
+
+        b {
+            font-weight: inherit;
+            color: var(--c-s-primary);
+        }
+
+        br {
+            @include tablet {
+                display: none;
+            }
+        }
+    }
+
+    &__btn {
+        max-width: #{clamped(342, 460)};
+        width: 100%;
+        align-self: flex-end;
+
+        @include laptop {
+            max-width: #{clamped(322, 342)};
+            min-width: #{clamped(322, 342)};
+        }
+
+        @include tablet-s {
+            flex-shrink: 0;
+            max-width: 300px;
+            min-width: 300px;
+        }
+
+        @include mobile {
+            align-self: flex-end;
+        }
+
+        @include mobile-m {
+            max-width: 100%;
+        }
+    }
+    &__footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        gap: 30px;
+
+        .section__btn {
+            margin-left: auto;
+        }
+
+        @include tablet-s {
+            gap: 16px;
+        }
+
+        @include mobile {
+            flex-direction: column;
+            align-items: flex-start;
+
+            .section__description {
+                font-size: var(--fz-s);
+            }
+        }
+
+        &:not(:first-child) {
+            margin-top: 40px;
+
+            @include laptop {
+                margin-top: #{clamped(32, 40)};
+            }
+        }
+    }
+}
+
+input,
+button,
+a,
+textarea,
+svg * {
+    transition-duration: var(--trans-duration);
+}
+
+input[type="checkbox"] {
+    display: none;
+
+    & + .checkbox-mark {
+        @include square(20px);
+
+        position: relative;
+        border: 2px solid var(--c-light);
+
+        @include mobile {
+            @include square(16px);
+        }
+
+        &::after {
+            @include abs-center;
+            content: "";
+            position: absolute;
+            inset: 0;
+        }
+    }
+
+    &:checked + .checkbox-mark {
+        background: url("../assets/media/icons/tick.svg") no-repeat center var(--c-light);
+    }
+}
+
+input,
+textarea {
+    color: inherit;
+}
+
+cite,
+address {
+    font-style: normal;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-headers);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: var(--lh-headers);
+
+    b {
+        @include border-shadow(var(--c-s-accent));
+
+        display: inline-block;
+        background-color: var(--c-light);
+        background-image: linear-gradient(to right, var(--c-accent-lt) 10%, var(--c-accent) 25%, var(--c-accent));
+        padding-inline: 0.6em;
+        padding-top: 0.1em;
+        color: var(--c-light);
+        border-radius: var(--br-full);
+        transform: rotateZ(-0.8deg);
+        margin-block: -0.2em;
+        translate: -0.15em -0.1em;
+    }
+}
+
+h1,
+h2 {
+    font-size: var(--fz-xl);
+}
+
+h2 {
+}
+
+h3 {
+}
+
+h4 {
+}

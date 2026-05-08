@@ -1,0 +1,22 @@
+@mixin font-face($name, $weight, $path, $format: "woff2") {
+    font-family: $name;
+    font-display: swap;
+    font-style: normal;
+    font-weight: $weight;
+    src: url($path) format("woff2");
+}
+
+// Onest
+@font-face {
+    @include font-face("GrosVentre", 400, "../assets/fonts/GrosVentre/GrosVentre.woff2");
+}
+@font-face {
+    @include font-face("GrosVentre", 600, "../assets/fonts/GrosVentre/GrosVentre-Semibold.woff2");
+}
+@font-face {
+    @include font-face("GrosVentre", 700, "../assets/fonts/GrosVentre/GrosVentre-Bold.woff2");
+}
+
+@font-face {
+    @include font-face("Gothic", 700, "../assets/fonts/Gothic/Gothic.woff2");
+}

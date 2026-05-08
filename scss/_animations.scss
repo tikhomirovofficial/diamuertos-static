@@ -1,0 +1,21 @@
+.a-spinning {
+    animation: spinning 5s linear infinite;
+    transform-origin: center center;
+}
+
+@keyframes spinning {
+    from {
+        transform: rotateZ(0deg);
+    }
+    to {
+        transform: rotateZ(360deg);
+    }
+}
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}

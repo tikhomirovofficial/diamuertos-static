@@ -1,0 +1,136 @@
+@use "../mixins" as *;
+@use "../media" as *;
+
+.steps {
+    padding-top: #{clamped(40, 90)};
+    padding-bottom: 48px;
+
+    @include laptop {
+        padding-top: 40px;
+    }
+
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        gap: #{clamped(40, 90)};
+
+        @include laptop {
+            gap: 40px;
+        }
+    }
+
+    &__header {
+        position: relative;
+
+        &-decoration {
+            position: absolute;
+            top: 50%;
+            right: 0;
+            translate: 0 -50%;
+            width: #{clamped(70, 130)};
+
+            @include laptop {
+                width: #{clamped(70, 70)};
+            }
+
+            @include tablet-s {
+                width: #{clamped(45, 70)};
+                top: 20%;
+            }
+        }
+    }
+
+    &__navigation {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+
+        &-next {
+            scale: -1;
+        }
+    }
+
+    &__slide {
+        width: 100%;
+        margin-top: 0 !important;
+
+        @include tablet-m {
+            width: unset;
+            justify-self: flex-start;
+            height: fit-content;
+            margin-bottom: 40px;
+        }
+
+        @include mobile {
+            margin-bottom: 20px;
+        }
+
+        &:nth-child(1) {
+            @include tablet-m {
+                order: -1 !important;
+            }
+        }
+        &:nth-child(2) {
+            @include tablet-m {
+                order: 5 !important;
+            }
+        }
+        &:nth-child(3) {
+            @include tablet-m {
+                order: 6;
+            }
+        }
+        &:nth-child(4) {
+            @include tablet-m {
+                order: 4;
+            }
+        }
+        &:nth-child(5) {
+            @include tablet-m {
+                order: 5;
+            }
+        }
+        &:nth-child(6) {
+            @include tablet-m {
+                order: 6;
+            }
+        }
+    }
+
+    &__title {
+        font-size: #{clamped(140, 200)};
+
+        @include laptop {
+            font-size: #{clamped(100, 140)};
+        }
+
+        @include tablet-s {
+            font-size: #{clamped(65, 100)};
+        }
+    }
+
+    &__slider {
+        display: flex !important;
+
+        @include tablet-m {
+            display: block !important;
+        }
+
+        &-wrapper {
+            display: grid !important;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px 25px;
+            flex-grow: 1;
+
+            @include tablet {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            @include tablet-m {
+                align-content: flex-start;
+                gap: unset;
+                flex-grow: unset;
+            }
+        }
+    }
+}

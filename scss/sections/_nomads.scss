@@ -1,0 +1,59 @@
+@use "../mixins" as *;
+@use "../media" as *;
+
+.nomads {
+    &-title {
+        max-width: #{clamped(215, 378)};
+        display: block;
+        justify-self: center;
+        align-self: center;
+
+        @include desktop-s {
+            max-width: #{clamped(200, 215)};
+        }
+
+        @include laptop {
+            max-width: 180px;
+        }
+    }
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+
+        @include laptop {
+            gap: 20px;
+        }
+
+        @include tablet {
+            display: none;
+        }
+    }
+
+    &__navigation {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+
+        &-next {
+            scale: -1;
+        }
+    }
+
+    &__mb {
+        overflow-x: clip;
+        display: none;
+
+        @include tablet {
+            display: block;
+        }
+
+        &-slider {
+            margin-bottom: 20px;
+        }
+        &-title {
+            margin: 0 auto;
+            margin-bottom: 40px;
+        }
+    }
+}

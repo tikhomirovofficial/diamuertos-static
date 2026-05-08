@@ -1,0 +1,11 @@
+@use "normalize";
+@use "mixins";
+@use "media";
+@use "fonts";
+@use "variables";
+@use "utils";
+@use "globals";
+@use "animations";
+
+@use 'components/components';
+@use 'sections/sections';

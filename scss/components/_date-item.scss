@@ -1,0 +1,51 @@
+@use "../mixins" as *;
+@use "../media" as *;
+
+.date-item {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    &__dates {
+        font-size: #{clamped(42, 60)};
+        display: flex;
+        gap: 12px;
+        align-items: center;
+
+        svg {
+            height: 0.4em;
+        }
+
+        @include laptop {
+            font-size: #{clamped(36, 42)};
+        }
+
+        @include tablet {
+            margin-left: 0.1em;
+        }
+
+        @include tablet-s {
+            font-size: #{clamped(26, 42)};
+        }
+    }
+    &__date {
+        display: inline-flex;
+        line-height: 0.9;
+
+        &-circle {
+            position: relative;
+            display: inline-block;
+
+            &::after {
+                @include abs-center;
+                @include square(1.32em);
+
+                content: "";
+                top: 45%;
+                left: 45%;
+                border: 3px var(--c-accent) solid;
+                border-radius: var(--br-circle);
+            }
+        }
+    }
+}

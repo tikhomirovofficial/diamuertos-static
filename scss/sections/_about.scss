@@ -1,0 +1,85 @@
+@use "../mixins" as *;
+@use "../media" as *;
+
+.about {
+    background-color: var(--c-dark);
+    color: var(--c-light);
+    padding-block: 0;
+    position: relative;
+
+    &::before, &::after {
+        content: "";
+        width: 100%;
+        left: 0;
+        position: absolute;
+        right: 0;
+        height: 16px;
+        background: url('../../assets/media/dark-decor.svg') no-repeat;
+        background-size: cover;
+    }
+
+    &::before {
+        top: -16px;
+    }
+
+    &::after {
+        bottom: -16px;
+        scale: -1;
+    }
+
+
+    @include tablet-m {
+        padding-block: var(--section-padding-y);
+    }
+
+    &__inner {
+        display: flex;
+        align-items: center;
+        gap: 50px;
+        justify-content: space-between;
+
+        @include tablet-m {
+            flex-direction: column-reverse;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+    }
+
+    &__decoration {
+        max-width: #{clamped(300, 356)};
+
+        @include laptop {
+            max-width: #{clamped(237, 300)};
+        }
+
+        @include tablet-m {
+            max-width: #{clamped(237, 237)};
+        }
+
+        @include mobile {
+            display: none;
+        }
+    }
+
+    &__description {
+        font-size: #{clamped(18, 22)};
+        max-width: #{clamped(786, 1074)};
+
+        @include laptop {
+            font-size: #{clamped(16, 18)};
+        }
+
+        &-stroked {
+            display: inline-block;
+            height: 1.6em;
+            margin-bottom: -0.5em;
+            margin-top: -0.4em;
+        }
+
+        @include tablet-m {
+            text-align: center;
+            font-size: #{clamped(12, 18)};
+        }
+    }
+}

@@ -1,0 +1,13 @@
+@use "../mixins" as *;
+@use "../media" as *;
+
+.judges {
+    padding-top: 96px;
+    background-color: var(--c-dark);
+    color: var(--c-light);
+
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

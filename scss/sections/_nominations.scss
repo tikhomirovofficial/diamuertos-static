@@ -1,0 +1,84 @@
+@use "../mixins" as *;
+@use "../media" as *;
+
+.nominations {
+    overflow-x: clip;
+    padding-top: 0;
+
+    &__marquee {
+        display: flex;
+        width: max-content;
+        max-width: max-content;
+        animation: marquee 10s infinite linear;
+
+        &-part {
+            background-color: var(--c-primary);
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            font-size: #{clamped(18, 24)};
+            padding-block: 25px;
+            padding-right: 40px;
+            text-transform: uppercase;
+            width: 100%;
+
+            svg {
+                min-width: 39px;
+            }
+
+            @include laptop {
+                font-size: #{clamped(18, 18)};
+            }
+        }
+    }
+    &__main {
+        padding-block: 96px;
+        background-color: var(--c-dark);
+        border-bottom-left-radius: 60px;
+        border-bottom-right-radius: 60px;
+
+        &-inner {
+            display: flex;
+            justify-content: space-between;
+            gap: 25px;
+
+            @include tablet {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            @include mobile {
+                display: flex;
+                flex-direction: column;
+            }
+        }
+
+        @include laptop {
+            padding-block: 40px;
+        }
+    }
+    &__title {
+        max-width: #{clamped(280, 670)};
+
+        @include desktop-s {
+            max-width: #{clamped(280, 450)};
+        }
+        
+        @include laptop {
+            max-width: 250px;
+        }
+
+        @include tablet {
+            grid-column: 1 / -1;
+            grid-row: 1 / 2;
+            max-width: 100%;
+            margin: 0 auto;
+            margin-bottom: 40px;
+        }
+
+        @include mobile {
+            order: -1;
+        }
+
+    }
+}
